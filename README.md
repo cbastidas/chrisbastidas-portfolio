@@ -6,6 +6,7 @@ Positioned as: Full-Stack Developer, AI Automations Engineer & Marketing Product
 ## Structure
 
 - `app/layout.js` — root layout: fonts, global CSS, ContactProvider wrapping Nav + Footer
+- `app/icon.svg` — favicon (Next.js App Router auto-serves this, no extra config needed)
 - `app/page.js` — home: hero, skills strip, 3 flagship platforms, "Get in touch" opens the contact modal
 - `app/about/page.js` — bio, skills grid, real experience timeline (nav label: "Job Experience")
 - `app/work/page.js` — full project list, grouped into 4 categories (nav label: "Projects")
@@ -15,6 +16,10 @@ Positioned as: Full-Stack Developer, AI Automations Engineer & Marketing Product
 - `components/ContactContext.js` — React context holding the contact modal's open/close state
 - `components/ContactModal.js` — the popup itself: WhatsApp, LinkedIn, GitHub, Email options
 - `components/ContactButton.js` — button that opens the modal (used by the home hero CTA)
+
+## Favicon
+
+`app/icon.svg` is a small geometric mark (three bars, lime/violet on a dark rounded square) matching the site's theme. Next.js picks this up automatically as the favicon — no `<link>` tag needed. Safari has weaker SVG-favicon support than Chrome/Firefox/Edge; if you want a bitmap fallback later, feed this SVG into a tool like realfavicongenerator.net to generate `favicon.ico` / PNG sizes and drop them in `app/` alongside it.
 
 ## Contact modal
 
@@ -27,8 +32,6 @@ To add the same button elsewhere, import `ContactButton` from `components/Contac
 import ContactButton from '../components/ContactButton';
 <ContactButton className="btn btn-primary">Get in touch</ContactButton>
 ```
-
-It must be rendered somewhere inside `ContactProvider` (already true for the whole site, since it wraps everything in `app/layout.js`).
 
 ## Run locally
 
