@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Work — Christian Bastidas',
+  title: 'Projects — Christian Bastidas',
   description:
     'Platforms, websites, automations, and integrations built for affiliate networks and marketing operations.',
 };
@@ -134,7 +134,7 @@ export default function Work() {
     <>
       <header className="page-hero wrap">
         <h1>
-          My <span className="grad">work</span>
+          My <span className="grad">projects</span>
         </h1>
         <p>
           Platforms, websites, automations, and integrations built for

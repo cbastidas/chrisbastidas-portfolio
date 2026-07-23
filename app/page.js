@@ -1,3 +1,5 @@
+import ContactButton from '../components/ContactButton';
+
 export default function Home() {
   return (
     <>
@@ -17,9 +19,7 @@ export default function Home() {
           <a className="btn btn-primary" href="/work">
             View my work
           </a>
-          <a className="btn btn-ghost" href="/about#contact">
-            Get in touch
-          </a>
+          <ContactButton className="btn btn-ghost">Get in touch</ContactButton>
         </div>
       </header>
 

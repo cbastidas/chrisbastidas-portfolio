@@ -5,17 +5,30 @@ Positioned as: Full-Stack Developer, AI Automations Engineer & Marketing Product
 
 ## Structure
 
-- `app/layout.js` — root layout: fonts, global CSS, Nav + Footer wrapper
-- `app/page.js` — home: hero, skills strip, 3 flagship platforms
-- `app/about/page.js` — bio, skills grid, experience (placeholder pending real timeline)
-- `app/work/page.js` — full project list, grouped into 4 categories: Platforms & products, Marketing websites, Automations, Integrations
-- `app/globals.css` — all styling, colors as CSS variables at the top
+- `app/layout.js` — root layout: fonts, global CSS, ContactProvider wrapping Nav + Footer
+- `app/page.js` — home: hero, skills strip, 3 flagship platforms, "Get in touch" opens the contact modal
+- `app/about/page.js` — bio, skills grid, real experience timeline (nav label: "Job Experience")
+- `app/work/page.js` — full project list, grouped into 4 categories (nav label: "Projects")
+- `app/globals.css` — all styling, colors as CSS variables at the top, plus modal + hover animation styles
 - `components/Nav.js` — client component (mobile menu + active link)
-- `components/Footer.js` — social links
+- `components/Footer.js` — social links (GitHub, LinkedIn, WhatsApp, Email)
+- `components/ContactContext.js` — React context holding the contact modal's open/close state
+- `components/ContactModal.js` — the popup itself: WhatsApp, LinkedIn, GitHub, Email options
+- `components/ContactButton.js` — button that opens the modal (used by the home hero CTA)
 
-## Still pending
+## Contact modal
 
-The "Experience" section on the About page currently links out to LinkedIn instead of showing a timeline — swap in the real timeline in `app/about/page.js` (replace the `.note-card` block with `.timeline` items, same pattern as before) once the work history is finalized.
+Clicking "Get in touch" on the home page opens a popup with four ways to reach out:
+WhatsApp (`wa.me/35679510389`), LinkedIn, GitHub, and Email. Closes on Escape, backdrop click, or the × button.
+
+To add the same button elsewhere, import `ContactButton` from `components/ContactButton` and use it like:
+
+```jsx
+import ContactButton from '../components/ContactButton';
+<ContactButton className="btn btn-primary">Get in touch</ContactButton>
+```
+
+It must be rendered somewhere inside `ContactProvider` (already true for the whole site, since it wraps everything in `app/layout.js`).
 
 ## Run locally
 
@@ -29,7 +42,9 @@ Open `http://localhost:3000`.
 ## Editing content
 
 - Projects: edit the `categories` array in `app/work/page.js` (and the three cards in `app/page.js`).
+- Experience: edit the timeline items in `app/about/page.js`.
 - Skills: edit the tag lists in `app/about/page.js`.
+- Contact options: edit the `options` array in `components/ContactModal.js`.
 - Colors/fonts: `app/globals.css`, `:root` block at the top (`--violet`, `--lime`, `--bg`).
 
 ## Deploying

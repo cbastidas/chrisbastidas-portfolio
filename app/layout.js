@@ -1,6 +1,7 @@
 import './globals.css';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import { ContactProvider } from '../components/ContactContext';
 
 export const metadata = {
   title:
@@ -22,9 +23,11 @@ export default function RootLayout({ children }) {
       <body>
         <div className="glow1"></div>
         <div className="glow2"></div>
-        <Nav />
-        {children}
-        <Footer />
+        <ContactProvider>
+          <Nav />
+          {children}
+          <Footer />
+        </ContactProvider>
       </body>
     </html>
   );
