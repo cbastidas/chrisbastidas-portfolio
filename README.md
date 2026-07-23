@@ -5,33 +5,23 @@ Positioned as: Full-Stack Developer, AI Automations Engineer & Marketing Product
 
 ## Structure
 
-- `app/layout.js` — root layout: fonts, global CSS, ContactProvider wrapping Nav + Footer
-- `app/icon.svg` — favicon (Next.js App Router auto-serves this, no extra config needed)
+- `app/layout.js` — root layout: fonts, global CSS, explicit `viewport` export (device-width + safe-area cover), ContactProvider wrapping Nav + Footer
+- `app/icon.svg` — favicon
 - `app/page.js` — home: hero, skills strip, 3 flagship platforms, "Get in touch" opens the contact modal
 - `app/about/page.js` — bio, skills grid, real experience timeline (nav label: "Job Experience")
 - `app/work/page.js` — full project list, grouped into 4 categories (nav label: "Projects")
-- `app/globals.css` — all styling, colors as CSS variables at the top, plus modal + hover animation styles
-- `components/Nav.js` — client component (mobile menu + active link)
-- `components/Footer.js` — social links (GitHub, LinkedIn, WhatsApp, Email)
-- `components/ContactContext.js` — React context holding the contact modal's open/close state
-- `components/ContactModal.js` — the popup itself: WhatsApp, LinkedIn, GitHub, Email options
-- `components/ContactButton.js` — button that opens the modal (used by the home hero CTA)
+- `app/globals.css` — all styling, colors as CSS variables at the top
+- `components/Nav.js`, `components/Footer.js`, `components/ContactContext.js`, `components/ContactModal.js`, `components/ContactButton.js`
 
-## Favicon
+## Mobile / iPhone fixes (this update)
 
-`app/icon.svg` is a small geometric mark (three bars, lime/violet on a dark rounded square) matching the site's theme. Next.js picks this up automatically as the favicon — no `<link>` tag needed. Safari has weaker SVG-favicon support than Chrome/Firefox/Edge; if you want a bitmap fallback later, feed this SVG into a tool like realfavicongenerator.net to generate `favicon.ico` / PNG sizes and drop them in `app/` alongside it.
+Content was touching the edges on iPhone 15 because the site had no explicit viewport config and no `safe-area-inset` handling, so the sticky nav and footer could sit flush against the Dynamic Island / home-indicator areas instead of respecting them. Fixed by:
 
-## Contact modal
-
-Clicking "Get in touch" on the home page opens a popup with four ways to reach out:
-WhatsApp (`wa.me/35679510389`), LinkedIn, GitHub, and Email. Closes on Escape, backdrop click, or the × button.
-
-To add the same button elsewhere, import `ContactButton` from `components/ContactButton` and use it like:
-
-```jsx
-import ContactButton from '../components/ContactButton';
-<ContactButton className="btn btn-primary">Get in touch</ContactButton>
-```
+- Added `export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }` in `app/layout.js`.
+- `.wrap` now pads with `calc(24px + env(safe-area-inset-left/right))` (32px on screens ≥640px).
+- Nav top padding, footer bottom padding, and the contact modal's padding all add `env(safe-area-inset-*)` so they clear the notch/Dynamic Island and home-indicator bar.
+- Background glow blobs switched from `position: fixed` to `position: absolute` — `fixed` elements positioned outside the viewport bounds are a known source of extra, invisible horizontal scroll/overflow quirks in mobile Safari.
+- Grid `minmax()` values on project/skills cards reduced slightly (300px→260px / 240px→220px) with `min-width:0` added, so cards can't force a wider-than-viewport track on narrow phones.
 
 ## Run locally
 
@@ -40,15 +30,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-## Editing content
-
-- Projects: edit the `categories` array in `app/work/page.js` (and the three cards in `app/page.js`).
-- Experience: edit the timeline items in `app/about/page.js`.
-- Skills: edit the tag lists in `app/about/page.js`.
-- Contact options: edit the `options` array in `components/ContactModal.js`.
-- Colors/fonts: `app/globals.css`, `:root` block at the top (`--violet`, `--lime`, `--bg`).
+Test on an actual phone (or Safari's device simulator / Chrome DevTools device toolbar) to confirm the edges look right — I can't render on a real device from here, so please double check.
 
 ## Deploying
 

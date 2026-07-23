@@ -10,6 +10,12 @@ export const metadata = {
     'I build the platforms, integrations, and automations behind affiliate networks and marketing operations — full-stack development, AI-driven automation, and product thinking for growth teams.',
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
