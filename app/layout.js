@@ -3,9 +3,10 @@ import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
 export const metadata = {
-  title: 'Christian Bastidas — Full-Stack Developer & AI Systems Architect',
+  title:
+    'Christian Bastidas — Full-Stack Developer, AI Automations Engineer & Marketing Product Specialist',
   description:
-    'I am a full-stack developer specialized in Next.js, applied AI integrations, and high-performance web applications.',
+    'I build the platforms, integrations, and automations behind affiliate networks and marketing operations — full-stack development, AI-driven automation, and product thinking for growth teams.',
 };
 
 export default function RootLayout({ children }) {

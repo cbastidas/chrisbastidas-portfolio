@@ -2,14 +2,16 @@ export default function Home() {
   return (
     <>
       <header className="hero wrap">
-        <div className="eyebrow">● Building intelligent software</div>
+        <div className="eyebrow">● Full-stack · AI automations · Marketing platforms</div>
         <h1>
-          Full-stack systems for <span className="grad">AI-native</span> products.
+          Building the infrastructure behind{' '}
+          <span className="grad">affiliate &amp; marketing</span> ecosystems.
         </h1>
         <p className="sub">
-          Full-stack developer specialized in Next.js and applied AI — designing
-          backends, platforms, and interfaces that hold up under real use. Recent
-          work spans logistics platforms, SaaS products, and AI-native tools.
+          I&apos;m Christian — a full-stack developer, AI automations engineer, and
+          marketing product specialist. I design and ship the platforms,
+          integrations, and automations that keep affiliate networks, iGaming
+          programs, and marketing operations running end to end.
         </p>
         <div className="ctas">
           <a className="btn btn-primary" href="/work">
@@ -23,65 +25,80 @@ export default function Home() {
 
       <div className="wrap strip">
         <span className="skill">Next.js</span>
-        <span className="skill">TypeScript</span>
-        <span className="skill">Node.js</span>
-        <span className="skill">LLM integrations</span>
+        <span className="skill">Python</span>
+        <span className="skill">FastAPI</span>
+        <span className="skill">n8n</span>
         <span className="skill">PostgreSQL</span>
         <span className="skill">AWS</span>
+        <span className="skill">Docker</span>
+        <span className="skill">Claude Code</span>
       </div>
 
       <section className="section wrap">
         <div className="section-head">
           <h2>Selected work</h2>
           <p>
-            A few recent projects — logistics platforms, SaaS products, and
-            AI-native tools shipped end to end.
+            Platforms running in production for affiliate networks, iGaming
+            programs, and marketing operations.
           </p>
         </div>
         <div className="project-grid">
           <div className="card">
             <div className="tag-row">
               <span className="tag">Next.js</span>
-              <span className="tag">Postgres</span>
+              <span className="tag">Automation</span>
             </div>
-            <h3>LogiFlow</h3>
+            <h3>LinkDesk</h3>
             <p>
-              Real-time logistics coordination platform used to route and track
-              shipments across a regional fleet.
+              An affiliate link console connected to multiple traffic-control
+              APIs, generating evergreen affiliate links in monthly batches —
+              no manual platform management, ever.
             </p>
             <div className="meta">
-              <span>2025</span>
-              <a href="/work">Case study →</a>
-            </div>
-          </div>
-          <div className="card">
-            <div className="tag-row">
-              <span className="tag">LangChain</span>
-              <span className="tag">RAG</span>
-            </div>
-            <h3>InsightGPT</h3>
-            <p>
-              AI-powered document assistant that answers questions over large
-              internal knowledge bases.
-            </p>
-            <div className="meta">
-              <span>2025</span>
-              <a href="/work">Case study →</a>
+              <span>Platform</span>
+              <a href="https://linkdesk.zaplyauto.site/" target="_blank" rel="noopener noreferrer">
+                Visit live →
+              </a>
             </div>
           </div>
           <div className="card">
             <div className="tag-row">
               <span className="tag">Next.js</span>
-              <span className="tag">Stripe</span>
+              <span className="tag">Supabase</span>
             </div>
-            <h3>NovaCommerce</h3>
+            <h3>Neat Affiliates</h3>
             <p>
-              Headless, multi-tenant storefront builder for small commerce
-              brands, from checkout to CMS.
+              A multi-brand iGaming affiliate program: multi-commission,
+              multi-signup, multi-login, all editable through an author-style
+              admin CMS.
             </p>
             <div className="meta">
-              <span>2024</span>
-              <a href="/work">Case study →</a>
+              <span>Platform</span>
+              <a
+                href="https://neat-affiliates-nextjs.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit live →
+              </a>
+            </div>
+          </div>
+          <div className="card">
+            <div className="tag-row">
+              <span className="tag">FastAPI</span>
+              <span className="tag">PostgreSQL</span>
+            </div>
+            <h3>SuperAff</h3>
+            <p>
+              A multi-brand affiliate control platform with a real-time,
+              multi-attribution commission engine built for acquisition and
+              retention.
+            </p>
+            <div className="meta">
+              <span>Platform</span>
+              <a href="https://admin.superaff.online/" target="_blank" rel="noopener noreferrer">
+                Visit live →
+              </a>
             </div>
           </div>
         </div>
